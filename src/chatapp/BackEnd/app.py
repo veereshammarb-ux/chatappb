@@ -1,16 +1,20 @@
-import json
+import os
+
+from dotenv import load_dotenv
 
 import httpx
 from fastapi import FastAPI, HTTPException
 from langchain_core.messages import HumanMessage, ToolMessage
-from langchain_ollama import ChatOllama
+from langchain_openai import ChatOpenAI
 
 from chatapp.BackEnd.MCPServer.main import mcp
+
+load_dotenv()
 
 app = FastAPI(title="MyChatApplication")
 
 
-llm = ChatOllama(model="qwen3:0.6b", temperature=0, base_url="http://host.docker.internal:11434")
+llm = ChatOpenAI(model="gpt-4o-mini", temperature=0, api_key=os.getenv("OPENAI_API_KEY"))
 MAX_TOOL_ITERATIONS = 5
 
 @app.get("/chat")
