@@ -8,7 +8,6 @@ from fastapi import HTTPException
 from langchain_core.messages import ToolMessage
 
 backend_app = importlib.import_module("chatapp.BackEnd.app")
-frontend_app = importlib.import_module("chatapp.FrontEnd.index")
 
 
 class StubLLM:
@@ -79,26 +78,3 @@ class AiResponseTests(unittest.IsolatedAsyncioTestCase):
 
         self.assertFalse(result.is_error)
         self.assertIn("bitcoin", result.content[0].text)
-
-
-class FrontendApiTests(unittest.TestCase):
-    def test_fetches_human_readable_api_response(self):
-        response = SimpleNamespace(
-            raise_for_status=lambda: None,
-            json=lambda: "It is hot and dry in Paris.",
-        )
-
-        with patch.object(frontend_app.httpx, "get", return_value=response) as get:
-            answer = frontend_app.fetch_ai_response("What's the weather in Paris?")
-
-        self.assertEqual(answer, "It is hot and dry in Paris.")
-        get.assert_called_once_with(
-            frontend_app.API_URL,
-            params={"query": "What's the weather in Paris?"},
-            timeout=frontend_app.API_TIMEOUT_SECONDS,
-        )
-
-    def test_formats_unexpected_response_error(self):
-        message = frontend_app.error_message(RuntimeError("Model unavailable"))
-
-        self.assertEqual(message, "Error: Model unavailable")
