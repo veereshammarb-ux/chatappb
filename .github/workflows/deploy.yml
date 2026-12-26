@@ -12,6 +12,8 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        env: 
+          OPENAI_API_KEY: ${{OPENAI_API_KEY}}
 
       - name: Set up Python
         uses: actions/setup-python@v5
