@@ -1,5 +1,4 @@
 import json
-import os
 
 import httpx
 from fastapi import FastAPI, HTTPException
@@ -36,7 +35,7 @@ async def aiResponse(query: str) -> str:
             raise HTTPException(
                 status_code=503,
                 detail=(
-                    f"Unable to connect to Ollama. "
+                    "Unable to connect to Ollama. "
                     "Make sure Ollama is running and the configured model is available."
                 ),
             ) from exc

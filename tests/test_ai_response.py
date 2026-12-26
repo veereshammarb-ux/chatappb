@@ -35,9 +35,11 @@ class AiResponseTests(unittest.IsolatedAsyncioTestCase):
             async def ainvoke(self, messages):
                 raise httpx.ConnectError("Ollama is unavailable")
 
-        with patch.object(backend_app, "llm", UnavailableLLM()):
-            with self.assertRaises(HTTPException) as context:
-                await backend_app.aiResponse("Hello")
+        with (
+            patch.object(backend_app, "llm", UnavailableLLM()),
+            self.assertRaises(HTTPException) as context,
+        ):
+            await backend_app.aiResponse("Hello")
 
         self.assertEqual(context.exception.status_code, 503)
         self.assertIn("Unable to connect to Ollama", context.exception.detail)
