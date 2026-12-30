@@ -16,8 +16,7 @@ app = FastAPI(title="MyChatApplication")
 MAX_TOOL_ITERATIONS = 5
 
 llm = ChatOpenAI(
-    model="gemini-2.5-flash",
-    temperature=0,
+        model="gemini-3.5-flash-lite",
     api_key=os.getenv("GEMINI_API_KEY"),
     base_url="https://generativelanguage.googleapis.com/v1beta/openai/",
 )
@@ -74,12 +73,12 @@ async def aiResponse(query: str):
                 messages.append(
                     ToolMessage(content=str(result), tool_call_id=tool_call["id"])
                 )
-
         return {"response": "Tool limit reached, please try again."}
 
-        except Exception as e:
+    except Exception as e:
         return {
             "error": str(e),
             "body": str(getattr(e, "body", "")),
             "response": str(getattr(e, "response", "")),
         }
+        
